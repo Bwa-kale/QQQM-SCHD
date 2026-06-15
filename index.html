@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="DUAL ENGINE"/>
+<meta name="theme-color" content="#07080c"/>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iYmciIGN4PSI1MCUiIGN5PSIzMCUiIHI9IjcwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwZDEwMjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDcwODBjIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNiZykiIHJ4PSI4MCIvPgogIDxsaW5lIHgxPSIwIiB5MT0iMTI4IiB4Mj0iNTEyIiB5Mj0iMTI4IiBzdHJva2U9IiM3YzgzZmQiIHN0cm9rZS1vcGFjaXR5PSIwLjA3IiBzdHJva2Utd2lkdGg9IjEiLz4KICA8bGluZSB4MT0iMCIgeTE9IjI1NiIgeDI9IjUxMiIgeTI9IjI1NiIgc3Ryb2tlPSIjN2M4M2ZkIiBzdHJva2Utb3BhY2l0eT0iMC4wNyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPGxpbmUgeDE9IjAiIHkxPSIzODQiIHgyPSI1MTIiIHkyPSIzODQiIHN0cm9rZT0iIzdjODNmZCIgc3Ryb2tlLW9wYWNpdHk9IjAuMDciIHN0cm9rZS13aWR0aD0iMSIvPgogIDxsaW5lIHgxPSIxMjgiIHkxPSIwIiB4Mj0iMTI4IiB5Mj0iNTEyIiBzdHJva2U9IiM3YzgzZmQiIHN0cm9rZS1vcGFjaXR5PSIwLjA3IiBzdHJva2Utd2lkdGg9IjEiLz4KICA8bGluZSB4MT0iMjU2IiB5MT0iMCIgeDI9IjI1NiIgeTI9IjUxMiIgc3Ryb2tlPSIjN2M4M2ZkIiBzdHJva2Utb3BhY2l0eT0iMC4wNyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPGxpbmUgeDE9IjM4NCIgeTE9IjAiIHgyPSIzODQiIHkyPSI1MTIiIHN0cm9rZT0iIzdjODNmZCIgc3Ryb2tlLW9wYWNpdHk9IjAuMDciIHN0cm9rZS13aWR0aD0iMSIvPgogIDxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjQ3MiIgaGVpZ2h0PSI0NzIiIHJ4PSI2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2M4M2ZkIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1vcGFjaXR5PSIwLjMiLz4KICA8cmVjdCB4PSIxNzYiIHk9IjY0IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjMwIiByeD0iMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdjODNmZCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1vcGFjaXR5PSIwLjQiLz4KICA8dGV4dCB4PSIyNTYiIHk9Ijg2IiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjN2M4M2ZkIiBmaWxsLW9wYWNpdHk9IjAuNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjMiPuKXiCBEVUFMPC90ZXh0PgogIDx0ZXh0IHg9IjI1NiIgeT0iMTk1IiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssc2Fucy1zZXJpZiIgZm9udC1zaXplPSI5NiIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzRmYzNmNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsdGVyPSJ1cmwoI2cxKSI+UVFRPC90ZXh0PgogIDx0ZXh0IHg9IjI1NiIgeT0iMjkwIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssc2Fucy1zZXJpZiIgZm9udC1zaXplPSI5NiIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iI2E1ZDZhNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsdGVyPSJ1cmwoI2cyKSI+U0NIRDwvdGV4dD4KICA8ZGVmcz4KICAgIDxmaWx0ZXIgaWQ9ImcxIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIzIiByZXN1bHQ9ImIiLz48ZmVNZXJnZT48ZmVNZXJnZU5vZGUgaW49ImIiLz48ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz48L2ZlTWVyZ2U+PC9maWx0ZXI+CiAgICA8ZmlsdGVyIGlkPSJnMiI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMyIgcmVzdWx0PSJiIi8+PGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJiIi8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8bGluZSB4MT0iODAiIHkxPSIzMTAiIHgyPSI0MzIiIHkyPSIzMTAiIHN0cm9rZT0iIzdjODNmZCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1vcGFjaXR5PSIwLjQiLz4KICA8dGV4dCB4PSIyNTYiIHk9IjM2MCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSI0Ij5FTkdJTkU8L3RleHQ+CiAgPHRleHQgeD0iMjU2IiB5PSI0MTAiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxzYW5zLXNlcmlmIiBmb250LXNpemU9IjQyIiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjN2M4M2ZkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iNCI+VkFVTFQ8L3RleHQ+CiAgPHJlY3QgeD0iODAiIHk9IjQzMiIgd2lkdGg9IjM1MiIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzdjODNmZCIgZmlsbC1vcGFjaXR5PSIwLjUiLz4KPC9zdmc+"/>
+<link rel="shortcut icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iYmciIGN4PSI1MCUiIGN5PSIzMCUiIHI9IjcwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwZDEwMjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDcwODBjIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNiZykiIHJ4PSI4MCIvPgogIDxsaW5lIHgxPSIwIiB5MT0iMTI4IiB4Mj0iNTEyIiB5Mj0iMTI4IiBzdHJva2U9IiM3YzgzZmQiIHN0cm9rZS1vcGFjaXR5PSIwLjA3IiBzdHJva2Utd2lkdGg9IjEiLz4KICA8bGluZSB4MT0iMCIgeTE9IjI1NiIgeDI9IjUxMiIgeTI9IjI1NiIgc3Ryb2tlPSIjN2M4M2ZkIiBzdHJva2Utb3BhY2l0eT0iMC4wNyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPGxpbmUgeDE9IjAiIHkxPSIzODQiIHgyPSI1MTIiIHkyPSIzODQiIHN0cm9rZT0iIzdjODNmZCIgc3Ryb2tlLW9wYWNpdHk9IjAuMDciIHN0cm9rZS13aWR0aD0iMSIvPgogIDxsaW5lIHgxPSIxMjgiIHkxPSIwIiB4Mj0iMTI4IiB5Mj0iNTEyIiBzdHJva2U9IiM3YzgzZmQiIHN0cm9rZS1vcGFjaXR5PSIwLjA3IiBzdHJva2Utd2lkdGg9IjEiLz4KICA8bGluZSB4MT0iMjU2IiB5MT0iMCIgeDI9IjI1NiIgeTI9IjUxMiIgc3Ryb2tlPSIjN2M4M2ZkIiBzdHJva2Utb3BhY2l0eT0iMC4wNyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPGxpbmUgeDE9IjM4NCIgeTE9IjAiIHgyPSIzODQiIHkyPSI1MTIiIHN0cm9rZT0iIzdjODNmZCIgc3Ryb2tlLW9wYWNpdHk9IjAuMDciIHN0cm9rZS13aWR0aD0iMSIvPgogIDxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjQ3MiIgaGVpZ2h0PSI0NzIiIHJ4PSI2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2M4M2ZkIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1vcGFjaXR5PSIwLjMiLz4KICA8cmVjdCB4PSIxNzYiIHk9IjY0IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjMwIiByeD0iMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdjODNmZCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1vcGFjaXR5PSIwLjQiLz4KICA8dGV4dCB4PSIyNTYiIHk9Ijg2IiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjN2M4M2ZkIiBmaWxsLW9wYWNpdHk9IjAuNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjMiPuKXiCBEVUFMPC90ZXh0PgogIDx0ZXh0IHg9IjI1NiIgeT0iMTk1IiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssc2Fucy1zZXJpZiIgZm9udC1zaXplPSI5NiIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzRmYzNmNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsdGVyPSJ1cmwoI2cxKSI+UVFRPC90ZXh0PgogIDx0ZXh0IHg9IjI1NiIgeT0iMjkwIiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssc2Fucy1zZXJpZiIgZm9udC1zaXplPSI5NiIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iI2E1ZDZhNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsdGVyPSJ1cmwoI2cyKSI+U0NIRDwvdGV4dD4KICA8ZGVmcz4KICAgIDxmaWx0ZXIgaWQ9ImcxIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIzIiByZXN1bHQ9ImIiLz48ZmVNZXJnZT48ZmVNZXJnZU5vZGUgaW49ImIiLz48ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz48L2ZlTWVyZ2U+PC9maWx0ZXI+CiAgICA8ZmlsdGVyIGlkPSJnMiI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMyIgcmVzdWx0PSJiIi8+PGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJiIi8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8bGluZSB4MT0iODAiIHkxPSIzMTAiIHgyPSI0MzIiIHkyPSIzMTAiIHN0cm9rZT0iIzdjODNmZCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1vcGFjaXR5PSIwLjQiLz4KICA8dGV4dCB4PSIyNTYiIHk9IjM2MCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSI0Ij5FTkdJTkU8L3RleHQ+CiAgPHRleHQgeD0iMjU2IiB5PSI0MTAiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxzYW5zLXNlcmlmIiBmb250LXNpemU9IjQyIiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjN2M4M2ZkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iNCI+VkFVTFQ8L3RleHQ+CiAgPHJlY3QgeD0iODAiIHk9IjQzMiIgd2lkdGg9IjM1MiIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzdjODNmZCIgZmlsbC1vcGFjaXR5PSIwLjUiLz4KPC9zdmc+"/>
+<title>DUAL ENGINE VAULT</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07080c;
+    --surface: #0e1017;
+    --border: #1e2130;
+    --border-glow: #2a3050;
+    --text: #e8eaf2;
+    --muted: #5a6080;
+    --qqqm: #4fc3f7;
+    --qqqm-dim: #1a3a4a;
+    --schd: #a5d6a7;
+    --schd-dim: #1a3a1e;
+    --accent: #7c83fd;
+    --gold: #ffd54f;
+    --danger: #ef5350;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  /* ── LIGHT MODE ── */
+  body.light {
+    --bg: #f0f4ff;
+    --surface: rgba(255,255,255,0.85);
+    --border: rgba(108,58,255,0.15);
+    --border-glow: rgba(108,58,255,0.2);
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --qqqm-dim: rgba(79,195,247,0.1);
+    --schd-dim: rgba(165,214,167,0.1);
+  }
+  body.light::before { background-image: linear-gradient(rgba(108,58,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(108,58,255,0.04) 1px,transparent 1px); }
+  body.light .form-input { background:#fff;color:#1a1a2e; }
+  body.light select.form-input option { background:#fff;color:#1a1a2e; }
+  body.light .dca-row:hover { background:rgba(108,58,255,0.04); }
+
+  /* THEME TOGGLE BTN */
+  .theme-toggle {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .theme-toggle:hover { color: var(--text); border-color: var(--accent); }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-display);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(76,99,253,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(76,99,253,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    padding: 40px 0 30px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .vault-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .vault-title {
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .vault-title span { color: var(--accent); }
+
+  .age-badge {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .age-badge .num {
+    font-family: var(--font-mono);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+
+  .age-badge .label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .mission-line {
+    margin-top: 14px;
+    font-size: 15px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    overflow-x: auto;
+  }
+
+  .tab {
+    flex: 1;
+    min-width: 80px;
+    padding: 10px 14px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+
+  .tab:hover { color: var(--text); background: var(--border); }
+
+  .tab.active {
+    background: var(--border-glow);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* PANEL */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  /* ASSET PILL */
+  .pill {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.08em;
+  }
+
+  .pill.qqqm { background: var(--qqqm-dim); color: var(--qqqm); }
+  .pill.schd { background: var(--schd-dim); color: var(--schd); }
+  .pill.both { background: rgba(124,131,253,0.15); color: var(--accent); }
+
+  /* DUAL ASSET STATS */
+  .dual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .asset-block {
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .asset-block.qqqm {
+    background: var(--qqqm-dim);
+    border: 1px solid rgba(79,195,247,0.2);
+  }
+
+  .asset-block.schd {
+    background: var(--schd-dim);
+    border: 1px solid rgba(165,214,167,0.2);
+  }
+
+  .asset-ticker {
+    font-family: var(--font-mono);
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .asset-block.qqqm .asset-ticker { color: var(--qqqm); }
+  .asset-block.schd .asset-ticker { color: var(--schd); }
+
+  .asset-name {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .asset-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  .stat-val {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* BIG NUMBER */
+  .big-number {
+    font-family: var(--font-mono);
+    font-size: clamp(36px, 7vw, 54px);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .big-label {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap { margin-top: 12px; }
+
+  .progress-bar-bg {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.6s ease;
+  }
+
+  .progress-bar-fill.qqqm { background: var(--qqqm); }
+  .progress-bar-fill.schd { background: var(--schd); }
+  .progress-bar-fill.accent { background: var(--accent); }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  /* SUMMARY ROW */
+  .summary-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .summary-block {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .summary-val {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .summary-lbl {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  /* FORM */
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .form-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 16px;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus { border-color: var(--accent); }
+
+  select.form-input option {
+    background: var(--surface);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* BUTTON */
+  .btn {
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 13px 22px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    letter-spacing: 0.03em;
+  }
+
+  .btn:hover { opacity: 0.85; }
+  .btn:active { transform: scale(0.98); }
+
+  .btn.secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn.danger {
+    background: rgba(239,83,80,0.15);
+    color: var(--danger);
+    border: 1px solid rgba(239,83,80,0.3);
+  }
+
+  /* TABLE */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .data-table th {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    vertical-align: middle;
+  }
+
+  .data-table tr:last-child td { border-bottom: none; }
+
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* MILESTONE */
+  .milestone-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+    background: var(--bg);
+    transition: border-color 0.2s;
+  }
+
+  .milestone-item.done {
+    border-color: rgba(165,214,167,0.3);
+    background: rgba(165,214,167,0.03);
+  }
+
+  .milestone-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    background: var(--border);
+  }
+
+  .milestone-item.done .milestone-icon {
+    background: var(--schd-dim);
+  }
+
+  .milestone-info { flex: 1; }
+  .milestone-title { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+  .milestone-sub { font-size: 11px; color: var(--muted); font-family: var(--font-mono); }
+
+  .milestone-val {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+    text-align: right;
+  }
+
+  /* CHART CANVAS */
+  canvas {
+    width: 100% !important;
+    max-height: 200px;
+  }
+
+  /* DIVIDEND WIDGET */
+  .div-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .div-row:last-child { border-bottom: none; }
+
+  .div-label { font-size: 13px; color: var(--text); }
+  .div-val { font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--schd); }
+
+  /* ALLOCATION RING */
+  .alloc-visual {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 0;
+  }
+
+  .ring-wrap {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+  }
+
+  .ring-wrap svg { transform: rotate(-90deg); }
+
+  .ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ring-center .rval {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .ring-center .rlbl {
+    font-size: 8px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .legend { flex: 1; }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .legend-item .leg-name { flex: 1; }
+  .legend-item .leg-val {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* FORECAST TABLE */
+  .forecast-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr 1fr;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    align-items: center;
+  }
+
+  .forecast-row.header {
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-bottom: 8px;
+  }
+
+  .forecast-row:last-child { border-bottom: none; }
+
+  .up { color: var(--schd); }
+  .hi { color: var(--qqqm); }
+
+  /* TOOLTIP */
+  .tooltip-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+
+  /* WEEKLY REPORT */
+  .report-section {
+    margin-bottom: 20px;
+  }
+
+  .report-title {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .report-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    padding: 5px 0;
+    color: var(--muted);
+  }
+
+  .report-line strong { color: var(--text); font-weight: 600; }
+
+  /* EMPTY STATE */
+  .empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  /* IPS RULES */
+  .ips-rule {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .rule-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    padding-top: 2px;
+    flex-shrink: 0;
+    width: 24px;
+  }
+
+  .rule-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 5px;
+  }
+
+  .rule-sub {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .prohibited-item {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--danger);
+    padding: 8px 12px;
+    background: rgba(239,83,80,0.06);
+    border: 1px solid rgba(239,83,80,0.15);
+    border-radius: 6px;
+  }
+
+
+  @media (max-width: 480px) {
+    .dual-grid { grid-template-columns: 1fr; }
+    .summary-row { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .forecast-row { grid-template-columns: 60px 1fr 1fr 1fr; font-size: 11px; }
+  }
+
+  /* MISSION BAR */
+  .mission-bar-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .mission-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .mission-title {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .mission-pct {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .mission-track {
+    height: 14px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: visible;
+    position: relative;
+    margin-bottom: 10px;
+  }
+  .mission-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, var(--accent), var(--qqqm));
+    transition: width 1s cubic-bezier(0.4,0,0.2,1);
+    position: relative;
+  }
+  .mission-fill::after {
+    content: "🚀";
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+  }
+  .mission-milestones {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+  .ms-marker {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .ms-marker.reached { color: var(--accent); font-weight: 700; }
+  .mission-vals {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* SCHD DIVIDEND CALENDAR */
+  .div-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media(min-width:500px){ .div-cal-grid { grid-template-columns: repeat(4,1fr); } }
+  .div-cal-box {
+    border-radius: 10px;
+    padding: 14px 12px;
+    text-align: center;
+    border: 1px solid;
+    transition: all 0.2s;
+  }
+  .div-cal-box.past { border-color: var(--border); background: var(--bg); opacity: 0.5; }
+  .div-cal-box.next { border-color: rgba(165,214,167,0.5); background: rgba(165,214,167,0.08); box-shadow: 0 0 16px rgba(165,214,167,0.1); }
+  .div-cal-box.upcoming { border-color: var(--border); background: var(--surface); }
+  .div-cal-month { font-family: var(--font-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .div-cal-date { font-family: var(--font-mono); font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .div-cal-box.past .div-cal-date { color: var(--muted); }
+  .div-cal-box.next .div-cal-date { color: var(--schd); }
+  .div-cal-box.upcoming .div-cal-date { color: var(--text); }
+  .div-cal-label { font-size: 10px; color: var(--muted); font-family: var(--font-mono); }
+  .div-cal-box.next .div-cal-label { color: var(--schd); }
+  .div-countdown { text-align: center; padding: 12px; background: rgba(165,214,167,0.06); border: 1px solid rgba(165,214,167,0.2); border-radius: 10px; margin-bottom: 14px; }
+  .div-countdown-num { font-family: var(--font-mono); font-size: 28px; font-weight: 700; color: var(--schd); }
+  .div-countdown-lbl { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+
+  /* EXPORT/IMPORT */
+  .data-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .btn-export { background: var(--accent); color: var(--bg); }
+  .btn-import { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn-import:hover { border-color: var(--accent); }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-top">
+      <div>
+        <div class="vault-label">Investment System v1.0</div>
+        <div class="vault-title">DUAL <span>ENGINE</span><br>VAULT</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;">
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙 DARK</button>
+        <div class="age-badge">
+          <span class="num" id="ageBadge">—</span>
+          <span class="label">Age · NYC</span>
+        </div>
+      </div>
+    </div>
+    <div class="mission-line">QQQM (growth) + SCHD (income) · Target: $500K by 2036</div>
+  </header>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('overview')">Overview</button>
+    <button class="tab" onclick="switchTab('dca')">DCA Log</button>
+    <button class="tab" onclick="switchTab('forecast')">Forecast</button>
+    <button class="tab" onclick="switchTab('dividends')">Dividends</button>
+    <button class="tab" onclick="switchTab('milestones')">Milestones</button>
+    <button class="tab" onclick="switchTab('report')">Report</button>
+    <button class="tab" onclick="switchTab('ips')">IPS</button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div id="panel-overview" class="panel active">
+
+    <!-- $500K MISSION BAR -->
+    <div class="mission-bar-section">
+      <div class="mission-header">
+        <div class="mission-title">◈ $500K Mission</div>
+        <div class="mission-pct" id="missionPct">0%</div>
+      </div>
+      <div class="mission-track">
+        <div class="mission-fill" id="missionFill" style="width:0%"></div>
+      </div>
+      <div class="mission-milestones">
+        <span class="ms-marker" id="ms100">$100K</span>
+        <span class="ms-marker" id="ms200">$200K</span>
+        <span class="ms-marker" id="ms300">$300K</span>
+        <span class="ms-marker" id="ms400">$400K</span>
+        <span class="ms-marker" id="ms500">$500K 👑</span>
+      </div>
+      <div class="mission-vals">
+        <span>Current: <span id="missionCurr" style="color:var(--accent);">$0</span></span>
+        <span>Target: 2036 · Age 47</span>
+        <span>Remaining: <span id="missionLeft" style="color:var(--danger);">$500K</span></span>
+      </div>
+    </div>
+
+    <!-- Portfolio Total -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Portfolio Value</div>
+        <span class="pill both">LIVE</span>
+      </div>
+      <div class="big-number" id="totalValue">$0.00</div>
+      <div class="big-label">Total Holdings</div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill accent" id="goalProgress" style="width:0%"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="progressPct">0% to goal</span>
+          <span>$500,000 target</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Asset Blocks -->
+    <div class="dual-grid">
+      <div class="asset-block qqqm">
+        <div class="asset-ticker">QQQM</div>
+        <div class="asset-name">Invesco Nasdaq 100 ETF<br>Growth Engine · 0.15% ER</div>
+        <div class="asset-stat-row" style="margin-bottom:6px;">
+          <span class="stat-label">Live Price</span>
+          <span class="stat-val" id="qqqm-live" style="color:var(--qqqm);font-size:18px;font-weight:700;">—</span>
+        </div>
+        <div class="asset-stat-row" style="margin-bottom:2px;">
+          <span class="stat-label" style="font-size:9px;"></span>
+          <span id="qqqm-change" style="font-size:10px;font-family:'Space Mono',monospace;"></span>
+        </div>
+        <div class="asset-stat-row">
+          <span class="stat-label">Shares</span>
+          <span class="stat-val" id="qqqm-shares">0</span>
+        </div>
+        <div class="asset-stat-row">
+          <span class="stat-label">Avg Cost</span>
+          <span class="stat-val" id="qqqm-avg">—</span>
+        </div>
+        <div class="asset-stat-row">
+          <span class="stat-label">Curr Value</span>
+          <span class="stat-val" id="qqqm-currval" style="color:var(--qqqm);">$0</span>
+        </div>
+        <div class="asset-stat-row">
+          <span class="stat-label">Total In</span>
+          <span class="stat-val" id="qqqm-total">$0</span>
+        </div>
+        <div class="asset-stat-row">
+          <span class="stat-label">P&amp;L</span>
+          <span class="stat-val" id="qqqm-pnl">—</span>
+        </div>
+      </div>
+
+      <div class="asset-block schd">
+        <div class="asset-ticker">SCHD</div>
+        <div class="asset-name">Schwab US Dividend ETF<br>Income Engine · 0.06% ER</div>
+        <div class="asset-stat-row" style="margin-bottom:6px;">
+          <span class="stat-label">Live Price</span>
+          <span class="stat-val" id="schd-live" style="color:var(--schd);font-size:18px;font-weight:700;">—</span>
+        </div>
+        <div class="asset-stat-row" style="margin-bottom:2px;">
+          <span class="stat-label" style="font-size:9px;"></span>
+          <span id="schd-change" style="font-size:10px;font-family:'Space Mono',monospace;"></span>
+        </div>
+        <div class="asset-stat-row">
+          <span class="stat-label">Shares</span>
+          <span class="stat-val" id="schd-shares">0</span>
+        </div>
+        <div class="asset-stat-row">
+          <span class="stat-label">Avg Cost</span>
+          <span class="stat-val" id="schd-avg">—</span>
+        </div>
+        <div class="asset-stat-row">
+          <span class="stat-label">Curr Value</span>
+          <span class="stat-val" id="schd-currval" style="color:var(--schd);">$0</span>
+        </div>
+        <div class="asset-stat-row">
+          <span class="stat-label">Total In</span>
+          <span class="stat-val" id="schd-total">$0</span>
+        </div>
+        <div class="asset-stat-row">
+          <span class="stat-label">P&amp;L</span>
+          <span class="stat-val" id="schd-pnl">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE PRICE STRIP -->
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;margin-bottom:16px;flex-wrap:wrap;">
+      <span style="font-size:9px;letter-spacing:2px;color:#555;font-family:'Space Mono',monospace;text-transform:uppercase;">◈ Live</span>
+      <span id="strip-qqqm" style="font-size:12px;font-family:'Space Mono',monospace;color:var(--qqqm);">QQQM —</span>
+      <span style="color:#333;">·</span>
+      <span id="strip-schd" style="font-size:12px;font-family:'Space Mono',monospace;color:var(--schd);">SCHD —</span>
+      <span style="margin-left:auto;font-size:9px;color:#444;font-family:'Space Mono',monospace;" id="price-updated">Fetching...</span>
+    </div>
+
+    <!-- Allocation Ring -->
+    <div class="card">
+      <div class="card-title" style="margin-bottom:14px">Allocation</div>
+      <div class="alloc-visual">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 80 80" width="80" height="80">
+            <circle cx="40" cy="40" r="30" fill="none" stroke="#1e2130" stroke-width="10"/>
+            <circle id="ring-qqqm" cx="40" cy="40" r="30" fill="none" stroke="#4fc3f7" stroke-width="10"
+              stroke-dasharray="0 188.5" stroke-linecap="round"/>
+            <circle id="ring-schd" cx="40" cy="40" r="30" fill="none" stroke="#a5d6a7" stroke-width="10"
+              stroke-dasharray="0 188.5" stroke-linecap="round"/>
+          </svg>
+          <div class="ring-center">
+            <div class="rval" id="ring-pct">—</div>
+            <div class="rlbl">split</div>
+          </div>
+        </div>
+        <div class="legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--qqqm)"></div>
+            <span class="leg-name">QQQM</span>
+            <span class="leg-val" id="leg-qqqm">—</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--schd)"></div>
+            <span class="leg-name">SCHD</span>
+            <span class="leg-val" id="leg-schd">—</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--accent)"></div>
+            <span class="leg-name">Target Split</span>
+            <span class="leg-val">70% / 30%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Row -->
+    <div class="summary-row">
+      <div class="summary-block">
+        <div class="summary-val" id="sum-entries">0</div>
+        <div class="summary-lbl">DCA Entries</div>
+      </div>
+      <div class="summary-block">
+        <div class="summary-val" id="sum-invested">$0</div>
+        <div class="summary-lbl">Invested</div>
+      </div>
+      <div class="summary-block">
+        <div class="summary-val" id="sum-divYear">$0</div>
+        <div class="summary-lbl">Est. Div/yr</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DCA LOG -->
+  <div id="panel-dca" class="panel">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:16px">Log a Purchase</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Asset</label>
+          <select class="form-input" id="dca-asset">
+            <option value="QQQM">QQQM</option>
+            <option value="SCHD">SCHD</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input type="date" class="form-input" id="dca-date">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Shares</label>
+          <input type="number" class="form-input" id="dca-shares" placeholder="0.00" step="0.01" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Price Per Share ($)</label>
+          <input type="number" class="form-input" id="dca-price" placeholder="0.00" step="0.01" min="0">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Note (optional)</label>
+        <input type="text" class="form-input" id="dca-note" placeholder="e.g. Monthly buy, dip entry...">
+      </div>
+
+      <button class="btn" onclick="logDCA()">Log Entry</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:14px">Purchase History</div>
+      <div id="dca-table-wrap">
+        <div class="empty">No entries yet.<br>Log your first buy above.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORECAST -->
+  <div id="panel-forecast" class="panel">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:16px">Growth Projection</div>
+
+      <div class="form-row" style="margin-bottom:14px">
+        <div class="form-group">
+          <label class="form-label">Monthly Contribution ($)</label>
+          <input type="number" class="form-input" id="fc-monthly" value="500" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Years to Project</label>
+          <input type="number" class="form-input" id="fc-years" value="10" min="1" max="30">
+        </div>
+      </div>
+
+      <button class="btn" onclick="runForecast()">Run Forecast</button>
+    </div>
+
+    <div class="card" id="forecast-output" style="display:none">
+      <div class="card-title" style="margin-bottom:14px">Projected Portfolio Value</div>
+      <div class="forecast-row header">
+        <div>Year</div>
+        <div>QQQM (12%)</div>
+        <div>SCHD (9%)</div>
+        <div>Combined</div>
+      </div>
+      <div id="forecast-rows"></div>
+    </div>
+
+    <div class="tooltip-box">
+      📊 QQQM projected at 12% avg annual return (Nasdaq-100 historical avg). SCHD projected at 9% avg (price + dividend reinvestment). Projections are estimates only — not financial advice.
+    </div>
+  </div>
+
+  <!-- DIVIDENDS -->
+  <div id="panel-dividends" class="panel">
+
+    <!-- SCHD DIVIDEND CALENDAR -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-title" style="margin-bottom:16px;">◈ SCHD Dividend Calendar 2026</div>
+
+      <!-- Next Payment Countdown -->
+      <div class="div-countdown" id="divCountdown">
+        <div class="div-countdown-num" id="divDaysLeft">—</div>
+        <div class="div-countdown-lbl">days until next SCHD dividend payment</div>
+        <div style="font-size:12px;color:var(--schd);margin-top:6px;font-family:var(--font-mono);" id="divNextDate">Calculating...</div>
+      </div>
+
+      <!-- Quarterly Pay Dates -->
+      <div class="div-cal-grid" id="divCalGrid"></div>
+
+      <!-- Estimated Payout -->
+      <div style="padding:12px 16px;background:rgba(165,214,167,0.05);border:1px solid rgba(165,214,167,0.15);border-radius:10px;margin-bottom:0;">
+        <div style="font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-bottom:6px;">💰 YOUR ESTIMATED NEXT PAYOUT</div>
+        <div style="font-family:var(--font-mono);font-size:24px;font-weight:700;color:var(--schd);" id="divEstPayout">$0.00</div>
+        <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-top:4px;" id="divEstNote">Based on your logged SCHD shares × ~$0.26/share/quarter</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:16px">SCHD Dividend Tracker</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">SCHD Shares Held</label>
+          <input type="number" class="form-input" id="div-shares" placeholder="0" step="0.01">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Current Share Price ($)</label>
+          <input type="number" class="form-input" id="div-price" placeholder="30.56" step="0.01">
+        </div>
+      </div>
+
+      <button class="btn" onclick="calcDiv()">Calculate</button>
+    </div>
+
+    <div class="card" id="div-output" style="display:none">
+      <div class="card-title" style="margin-bottom:14px">Income Breakdown</div>
+
+      <div class="div-row">
+        <span class="div-label">Annual Dividend Yield</span>
+        <span class="div-val">3.45%</span>
+      </div>
+      <div class="div-row">
+        <span class="div-label">Est. Annual Income</span>
+        <span class="div-val" id="div-annual">—</span>
+      </div>
+      <div class="div-row">
+        <span class="div-label">Est. Quarterly Payout</span>
+        <span class="div-val" id="div-quarterly">—</span>
+      </div>
+      <div class="div-row">
+        <span class="div-label">Est. Monthly Equiv.</span>
+        <span class="div-val" id="div-monthly">—</span>
+      </div>
+      <div class="div-row">
+        <span class="div-label">In 5 Yrs (6% div growth)</span>
+        <span class="div-val" id="div-5yr">—</span>
+      </div>
+      <div class="div-row">
+        <span class="div-label">In 10 Yrs (6% div growth)</span>
+        <span class="div-val" id="div-10yr">—</span>
+      </div>
+    </div>
+
+    <div class="tooltip-box">
+      💚 SCHD has paid dividends every quarter since 2011 with 10.6% average annual dividend growth. Dividend income grows even when you stop contributing.
+    </div>
+  </div>
+
+  <!-- MILESTONES -->
+  <div id="panel-milestones" class="panel">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:16px">Set Current Portfolio Value</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Portfolio Value ($)</label>
+          <input type="number" class="form-input" id="ms-value" placeholder="0.00" step="0.01">
+        </div>
+        <div class="form-group" style="display:flex;align-items:flex-end">
+          <button class="btn" style="width:100%" onclick="setPortfolioValue()">Update</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="milestones-list"></div>
+  </div>
+
+  <!-- REPORT -->
+  <div id="panel-report" class="panel">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:4px">Weekly Snapshot</div>
+      <div style="font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-bottom:16px" id="report-date"></div>
+
+      <div class="report-section">
+        <div class="report-title">Portfolio Summary</div>
+        <div class="report-line"><span>Total Invested</span><strong id="r-invested">—</strong></div>
+        <div class="report-line"><span>Total Entries</span><strong id="r-entries">—</strong></div>
+        <div class="report-line"><span>QQQM Position</span><strong id="r-qqqm">—</strong></div>
+        <div class="report-line"><span>SCHD Position</span><strong id="r-schd">—</strong></div>
+      </div>
+
+      <div class="report-section">
+        <div class="report-title">Income Snapshot</div>
+        <div class="report-line"><span>Est. Annual Dividends</span><strong id="r-div">—</strong></div>
+        <div class="report-line"><span>Current Allocation</span><strong id="r-alloc">—</strong></div>
+        <div class="report-line"><span>Goal Progress</span><strong id="r-goal">—</strong></div>
+      </div>
+
+      <div class="report-section">
+        <div class="report-title">Thesis Check</div>
+        <div class="report-line"><span>QQQM role</span><strong style="color:var(--qqqm)">Growth Engine</strong></div>
+        <div class="report-line"><span>SCHD role</span><strong style="color:var(--schd)">Income + Stability</strong></div>
+        <div class="report-line"><span>Strategy</span><strong>70/30 DCA Weekly</strong></div>
+        <div class="report-line"><span>Retirement Age</span><strong style="color:var(--gold)">55 (18 yrs)</strong></div>
+      </div>
+
+      <button class="btn secondary" onclick="generateReport()" style="margin-top:8px">Refresh Report</button>
+    </div>
+  </div>
+
+  <!-- IPS -->
+  <div id="panel-ips" class="panel">
+
+    <!-- Identity Block -->
+    <div class="card">
+      <div class="card-title" style="margin-bottom:16px">Investment Policy Statement</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:16px">
+        <div>
+          <div style="font-size:22px;font-weight:700;letter-spacing:-0.01em">Claude · Age 37 · NYC</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:4px">Established June 2026 · Reviewed Annually</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted)">Retirement Target</div>
+          <div style="font-family:var(--font-mono);font-size:18px;font-weight:700;color:var(--gold)">Age 55 · 2044</div>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <div class="report-title">Purpose</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.7">
+          This IPS defines the rules, philosophy, and behavioral guardrails governing this portfolio. It exists to protect me from myself — especially during market panics, euphoria, and moments of doubt. When emotion says one thing and this document says another, this document wins.
+        </div>
+      </div>
+    </div>
+
+    <!-- Objectives -->
+    <div class="card">
+      <div class="report-section" style="margin-bottom:0">
+        <div class="report-title">Objectives</div>
+        <div class="report-line"><span>Primary Goal</span><strong>$500,000 by age 47 (2036)</strong></div>
+        <div class="report-line"><span>Stretch Goal</span><strong style="color:var(--gold)">$1M+ by age 55 (2044)</strong></div>
+        <div class="report-line"><span>Income Goal at 55</span><strong style="color:var(--schd)">$35K+/yr from SCHD dividends</strong></div>
+        <div class="report-line"><span>Weekly Contribution</span><strong>$500 ($2,000/month)</strong></div>
+        <div class="report-line"><span>Time Horizon</span><strong>18 years minimum</strong></div>
+        <div class="report-line"><span>Risk Tolerance</span><strong style="color:var(--danger)">High — drawdowns accepted</strong></div>
+      </div>
+    </div>
+
+    <!-- Asset Mandate -->
+    <div class="card">
+      <div class="report-title" style="margin-bottom:14px">Asset Mandate</div>
+
+      <div class="asset-block qqqm" style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div class="asset-ticker">QQQM</div>
+          <span class="pill qqqm">70% · $350/wk</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.7">
+          <strong style="color:var(--qqqm)">Role:</strong> Primary growth engine. Tracks the Nasdaq-100 — 100 largest non-financial companies driving the modern economy. Nvidia, Apple, Microsoft, Amazon, Meta.<br><br>
+          <strong style="color:var(--qqqm)">Rationale:</strong> 17.78% avg annual return since inception. Outperformed S&P 500 seven of the last ten years. Tech and innovation are not a trend — they are the economy.<br><br>
+          <strong style="color:var(--qqqm)">Hold rule:</strong> Never sell before age 55. Drawdowns are buying opportunities, not exit signals.
+        </div>
+      </div>
+
+      <div class="asset-block schd">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div class="asset-ticker">SCHD</div>
+          <span class="pill schd">30% · $150/wk</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.7">
+          <strong style="color:var(--schd)">Role:</strong> Income engine and volatility buffer. Tracks 100 quality dividend-paying US companies screened for 10+ years of consistent payments and financial strength.<br><br>
+          <strong style="color:var(--schd)">Rationale:</strong> 12.95% 10-year annualized return with dividends reinvested. 9.29% annual dividend growth — income nearly doubles every 8 years. Provides stability when QQQM corrects.<br><br>
+          <strong style="color:var(--schd)">Hold rule:</strong> DRIP all dividends until age 55. At retirement, turn off DRIP and live off the income stream. Never sell principal.
+        </div>
+      </div>
+    </div>
+
+    <!-- Rules -->
+    <div class="card">
+      <div class="report-title" style="margin-bottom:14px">The 7 Rules</div>
+
+      <div style="counter-reset:rules">
+        <div class="ips-rule">
+          <div class="rule-num">01</div>
+          <div class="rule-body">
+            <div class="rule-title">Buy every week. No exceptions.</div>
+            <div class="rule-sub">Market is up — buy. Market is down — buy. Recession — buy. The schedule is the strategy. Timing the market destroys wealth; time in the market builds it.</div>
+          </div>
+        </div>
+        <div class="ips-rule">
+          <div class="rule-num">02</div>
+          <div class="rule-body">
+            <div class="rule-title">Never sell QQQM before age 55.</div>
+            <div class="rule-sub">QQQM is untouchable. It is not an emergency fund. It is not a down payment. It is not a vacation. It is retirement. Sell anything else first.</div>
+          </div>
+        </div>
+        <div class="ips-rule">
+          <div class="rule-num">03</div>
+          <div class="rule-body">
+            <div class="rule-title">Reinvest every SCHD dividend automatically.</div>
+            <div class="rule-sub">DRIP is on until 55, always. Every dividend buys more shares. More shares = more dividends. This is how the snowball works — don't interrupt it for cash.</div>
+          </div>
+        </div>
+        <div class="ips-rule">
+          <div class="rule-num">04</div>
+          <div class="rule-body">
+            <div class="rule-title">Check the portfolio once a month, maximum.</div>
+            <div class="rule-sub">Daily checking creates anxiety and bad decisions. The portfolio doesn't need supervision — it needs time. Once a month is enough to log buys and verify everything is running.</div>
+          </div>
+        </div>
+        <div class="ips-rule">
+          <div class="rule-num">05</div>
+          <div class="rule-body">
+            <div class="rule-title">A 30% drop is not a crisis. It's a sale.</div>
+            <div class="rule-sub">QQQM fell 32.5% in 2022, then rose 55% in 2023. The crash was the opportunity. If a correction happens, maintain or increase contributions. Never reduce them.</div>
+          </div>
+        </div>
+        <div class="ips-rule">
+          <div class="rule-num">06</div>
+          <div class="rule-body">
+            <div class="rule-title">Do not add new tickers without a written case.</div>
+            <div class="rule-sub">Two assets is a feature, not a limitation. Simplicity compounds. Before adding anything new, write down why it's better than adding more QQQM or SCHD. Most ideas won't survive that test.</div>
+          </div>
+        </div>
+        <div class="ips-rule" style="border-bottom:none;margin-bottom:0;padding-bottom:0">
+          <div class="rule-num">07</div>
+          <div class="rule-body">
+            <div class="rule-title">This IPS overrides emotion. Always.</div>
+            <div class="rule-sub">If panic, FOMO, or "hot tips" conflict with this document — this document wins. Print it. Read it before making any decision that isn't a scheduled weekly buy.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prohibited -->
+    <div class="card">
+      <div class="report-title" style="margin-bottom:14px">Prohibited Actions</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="prohibited-item">✗ Selling during market corrections</div>
+        <div class="prohibited-item">✗ Pausing contributions due to market fear</div>
+        <div class="prohibited-item">✗ Adding speculative single stocks to this account</div>
+        <div class="prohibited-item">✗ Taking dividends as cash before age 55</div>
+        <div class="prohibited-item">✗ Changing the 70/30 split based on short-term performance</div>
+        <div class="prohibited-item">✗ Checking the portfolio more than once a week</div>
+      </div>
+    </div>
+
+    <!-- Annual Review -->
+    <div class="card">
+      <div class="report-title" style="margin-bottom:14px">Annual Review Checklist</div>
+      <div style="font-size:12px;color:var(--muted);line-height:2">
+        □ &nbsp;Contributions maintained at $500/week or increased<br>
+        □ &nbsp;DRIP confirmed active on SCHD<br>
+        □ &nbsp;70/30 allocation still aligned (rebalance only if drifted beyond 80/20)<br>
+        □ &nbsp;No prohibited actions taken during the year<br>
+        □ &nbsp;Progress toward $500K milestone reviewed<br>
+        □ &nbsp;IPS re-read and re-committed to
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- /container -->
+
+<script>
+// ─────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────
+var GOAL = 500000;
+var SCHD_YIELD = 0.0345;
+var DIV_GROWTH = 0.06;
+
+function getState() {
+  var s = localStorage.getItem('dual_engine_vault');
+  if (s) return JSON.parse(s);
+  return { entries: [], portfolioValue: 0 };
+}
+
+function saveState(state) {
+  localStorage.setItem('dual_engine_vault', JSON.stringify(state));
+}
+
+// ─────────────────────────────────────────────
+// TABS
+// ─────────────────────────────────────────────
+function switchTab(id) {
+  var panels = document.querySelectorAll('.panel');
+  var tabs = document.querySelectorAll('.tab');
+  panels.forEach(function(p) { p.classList.remove('active'); });
+  tabs.forEach(function(t) { t.classList.remove('active'); });
+  document.getElementById('panel-' + id).classList.add('active');
+  event.target.classList.add('active');
+  if (id === 'report') generateReport();
+}
+
+// ─────────────────────────────────────────────
+// COMPUTED
+// ─────────────────────────────────────────────
+function computeTotals(entries) {
+  var result = {
+    QQQM: { shares: 0, totalCost: 0, count: 0 },
+    SCHD: { shares: 0, totalCost: 0, count: 0 }
+  };
+  entries.forEach(function(e) {
+    result[e.asset].shares += e.shares;
+    result[e.asset].totalCost += e.shares * e.price;
+    result[e.asset].count++;
+  });
+  return result;
+}
+
+// ─────────────────────────────────────────────
+// THEME TOGGLE
+// ─────────────────────────────────────────────
+var isDark = true;
+function toggleTheme(){
+  isDark = !isDark;
+  document.body.classList.toggle('light', !isDark);
+  document.getElementById('themeBtn').textContent = isDark ? '🌙 DARK' : '☀️ LIGHT';
+  localStorage.setItem('dualVaultTheme', isDark ? 'dark' : 'light');
+}
+function loadTheme(){
+  var t = localStorage.getItem('dualVaultTheme');
+  if(t === 'light'){
+    isDark = false;
+    document.body.classList.add('light');
+    document.getElementById('themeBtn').textContent = '☀️ LIGHT';
+  }
+}
+
+// ─────────────────────────────────────────────
+// AUTO-AGE FROM DOB
+// ─────────────────────────────────────────────
+function calcAge(){
+  var dob = new Date('1988-11-20');
+  var today = new Date();
+  var age = today.getFullYear() - dob.getFullYear();
+  var m = today.getMonth() - dob.getMonth();
+  if(m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+  var badge = document.getElementById('ageBadge');
+  if(badge) badge.textContent = age;
+  // Check if today is birthday 🎂
+  if(today.getMonth() === dob.getMonth() && today.getDate() === dob.getDate()){
+    badge.style.color = '#ff80ab';
+    badge.title = '🎂 Happy Birthday Maximus!';
+  }
+}
+var LIVE_PRICES = { QQQM: 0, SCHD: 0 };
+var FALLBACK = { QQQM: 225.50, SCHD: 28.90 };
+
+async function fetchLivePrices() {
+  var tickers = ['QQQM', 'SCHD'];
+  await Promise.all(tickers.map(async function(t) {
+    var proxies = [
+      'https://api.allorigins.win/raw?url=',
+      'https://corsproxy.io/?',
+    ];
+    var yUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + t + '?interval=1d&range=1d';
+    for (var i = 0; i < proxies.length; i++) {
+      try {
+        var res = await fetch(proxies[i] + encodeURIComponent(yUrl), {signal: AbortSignal.timeout(5000)});
+        var data = await res.json();
+        var price = data?.chart?.result?.[0]?.meta?.regularMarketPrice;
+        var change = data?.chart?.result?.[0]?.meta?.regularMarketChangePercent;
+        if (price && price > 0) {
+          LIVE_PRICES[t] = price;
+          LIVE_PRICES[t + '_change'] = change || 0;
+          break;
+        }
+      } catch(e) { continue; }
+    }
+    // Fallback if all fail
+    if (!LIVE_PRICES[t] || LIVE_PRICES[t] === 0) {
+      LIVE_PRICES[t] = FALLBACK[t];
+      LIVE_PRICES[t + '_change'] = 0;
+    }
+  }));
+  renderPriceUI();
+  renderOverview();
+}
+
+function renderPriceUI() {
+  var tickers = ['QQQM', 'SCHD'];
+  tickers.forEach(function(t) {
+    var price = LIVE_PRICES[t];
+    var change = LIVE_PRICES[t + '_change'] || 0;
+    var changeColor = change >= 0 ? '#a5d6a7' : '#ef9a9a';
+    var changeSign = change >= 0 ? '+' : '';
+
+    if (price > 0) {
+      var liveEl = document.getElementById(t.toLowerCase() + '-live');
+      var changeEl = document.getElementById(t.toLowerCase() + '-change');
+      var stripEl = document.getElementById('strip-' + t.toLowerCase());
+      if (liveEl) liveEl.textContent = '$' + price.toFixed(2);
+      if (changeEl) {
+        changeEl.textContent = changeSign + change.toFixed(2) + '% today';
+        changeEl.style.color = changeColor;
+      }
+      if (stripEl) stripEl.textContent = t + ' $' + price.toFixed(2) + ' (' + changeSign + change.toFixed(2) + '%)';
+    }
+  });
+
+  var updEl = document.getElementById('price-updated');
+  if (updEl) updEl.textContent = 'Updated ' + new Date().toLocaleTimeString();
+}
+
+function fmtPnl(val) {
+  var sign = val >= 0 ? '+' : '';
+  return sign + '$' + Math.abs(Math.round(val)).toLocaleString();
+}
+
+// ─────────────────────────────────────────────
+// RENDER OVERVIEW
+// ─────────────────────────────────────────────
+function renderOverview() {
+  var state = getState();
+  var totals = computeTotals(state.entries);
+  var totalInvested = totals.QQQM.totalCost + totals.SCHD.totalCost;
+
+  // Use live prices if available
+  var qPrice = LIVE_PRICES.QQQM || FALLBACK.QQQM;
+  var sPrice = LIVE_PRICES.SCHD || FALLBACK.SCHD;
+
+  var qCurrVal = totals.QQQM.shares * qPrice;
+  var sCurrVal = totals.SCHD.shares * sPrice;
+  var totalCurrVal = qCurrVal + sCurrVal;
+
+  // Use live portfolio value if we have prices, else fall back to manual
+  var portVal = totalCurrVal > 0 ? totalCurrVal : (state.portfolioValue || totalInvested);
+
+  document.getElementById('totalValue').textContent = '$' + portVal.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+
+  var pct = Math.min((portVal / GOAL) * 100, 100);
+  document.getElementById('goalProgress').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct.toFixed(1) + '% to goal';
+
+  // Asset blocks
+  var qa = totals.QQQM;
+  var sa = totals.SCHD;
+  document.getElementById('qqqm-shares').textContent = qa.shares.toFixed(4);
+  document.getElementById('qqqm-avg').textContent = qa.count > 0 ? '$' + (qa.totalCost / qa.shares).toFixed(2) : '—';
+  document.getElementById('qqqm-total').textContent = '$' + qa.totalCost.toLocaleString('en-US', {maximumFractionDigits:0});
+  document.getElementById('schd-shares').textContent = sa.shares.toFixed(4);
+  document.getElementById('schd-avg').textContent = sa.count > 0 ? '$' + (sa.totalCost / sa.shares).toFixed(2) : '—';
+  document.getElementById('schd-total').textContent = '$' + sa.totalCost.toLocaleString('en-US', {maximumFractionDigits:0});
+
+  // Live current value & P&L
+  var qPnl = qCurrVal - qa.totalCost;
+  var sPnl = sCurrVal - sa.totalCost;
+  var qCurrEl = document.getElementById('qqqm-currval');
+  var sCurrEl = document.getElementById('schd-currval');
+  var qPnlEl = document.getElementById('qqqm-pnl');
+  var sPnlEl = document.getElementById('schd-pnl');
+
+  if (qCurrEl && qPrice > 0) qCurrEl.textContent = '$' + Math.round(qCurrVal).toLocaleString();
+  if (sCurrEl && sPrice > 0) sCurrEl.textContent = '$' + Math.round(sCurrVal).toLocaleString();
+  if (qPnlEl && qa.shares > 0) {
+    qPnlEl.textContent = fmtPnl(qPnl) + ' (' + (qPnl >= 0 ? '+' : '') + ((qPnl/qa.totalCost)*100).toFixed(1) + '%)';
+    qPnlEl.style.color = qPnl >= 0 ? '#a5d6a7' : '#ef9a9a';
+  }
+  if (sPnlEl && sa.shares > 0) {
+    sPnlEl.textContent = fmtPnl(sPnl) + ' (' + (sPnl >= 0 ? '+' : '') + ((sPnl/sa.totalCost)*100).toFixed(1) + '%)';
+    sPnlEl.style.color = sPnl >= 0 ? '#a5d6a7' : '#ef9a9a';
+  }
+
+  // Allocation ring
+  var qPct = totalInvested > 0 ? (qa.totalCost / totalInvested) * 100 : 70;
+  var sPct = totalInvested > 0 ? (sa.totalCost / totalInvested) * 100 : 30;
+  var circ = 188.5;
+  var qArc = (qPct / 100) * circ;
+  var sArc = (sPct / 100) * circ;
+  var sOffset = qArc;
+
+  var rq = document.getElementById('ring-qqqm');
+  var rs = document.getElementById('ring-schd');
+  rq.setAttribute('stroke-dasharray', qArc + ' ' + circ);
+  rq.setAttribute('stroke-dashoffset', '0');
+  rs.setAttribute('stroke-dasharray', sArc + ' ' + circ);
+  rs.setAttribute('stroke-dashoffset', -sOffset);
+
+  document.getElementById('ring-pct').textContent = Math.round(qPct) + '/' + Math.round(sPct);
+  document.getElementById('leg-qqqm').textContent = qPct.toFixed(0) + '%';
+  document.getElementById('leg-schd').textContent = sPct.toFixed(0) + '%';
+
+  // Summary
+  var estDiv = sa.shares * sPrice * SCHD_YIELD;
+  document.getElementById('sum-entries').textContent = state.entries.length;
+  document.getElementById('sum-invested').textContent = '$' + Math.round(totalInvested).toLocaleString();
+  document.getElementById('sum-divYear').textContent = '$' + Math.round(estDiv).toLocaleString();
+}
+
+// ─────────────────────────────────────────────
+// DCA LOG
+// ─────────────────────────────────────────────
+function logDCA() {
+  var asset = document.getElementById('dca-asset').value;
+  var date = document.getElementById('dca-date').value;
+  var shares = parseFloat(document.getElementById('dca-shares').value);
+  var price = parseFloat(document.getElementById('dca-price').value);
+  var note = document.getElementById('dca-note').value.trim();
+
+  if (!date || isNaN(shares) || shares <= 0 || isNaN(price) || price <= 0) {
+    alert('Please fill in date, shares, and price.');
+    return;
+  }
+
+  var state = getState();
+  state.entries.unshift({ id: Date.now(), asset: asset, date: date, shares: shares, price: price, note: note });
+  saveState(state);
+  renderDCATable();
+  renderOverview();
+
+  // Reset
+  document.getElementById('dca-shares').value = '';
+  document.getElementById('dca-price').value = '';
+  document.getElementById('dca-note').value = '';
+}
+
+function renderDCATable() {
+  var state = getState();
+  var wrap = document.getElementById('dca-table-wrap');
+
+  if (state.entries.length === 0) {
+    wrap.innerHTML = '<div class="empty">No entries yet.<br>Log your first buy above.</div>';
+    return;
+  }
+
+  var html = '<table class="data-table"><thead><tr>' +
+    '<th>Date</th><th>Asset</th><th>Shares</th><th>Price</th><th>Total</th><th>Note</th><th></th>' +
+    '</tr></thead><tbody>';
+
+  state.entries.forEach(function(e) {
+    var color = e.asset === 'QQQM' ? 'qqqm' : 'schd';
+    html += '<tr>' +
+      '<td>' + e.date + '</td>' +
+      '<td><span class="pill ' + color + '">' + e.asset + '</span></td>' +
+      '<td>' + e.shares.toFixed(4) + '</td>' +
+      '<td>$' + e.price.toFixed(2) + '</td>' +
+      '<td>$' + (e.shares * e.price).toFixed(2) + '</td>' +
+      '<td style="color:var(--muted);max-width:100px;overflow:hidden;text-overflow:ellipsis">' + (e.note || '—') + '</td>' +
+      '<td><button class="btn danger" style="padding:4px 8px;font-size:10px" onclick="deleteEntry(' + e.id + ')">✕</button></td>' +
+      '</tr>';
+  });
+
+  html += '</tbody></table>';
+  wrap.innerHTML = html;
+}
+
+function deleteEntry(id) {
+  var state = getState();
+  state.entries = state.entries.filter(function(e) { return e.id !== id; });
+  saveState(state);
+  renderDCATable();
+  renderOverview();
+}
+
+// ─────────────────────────────────────────────
+// FORECAST
+// ─────────────────────────────────────────────
+function runForecast() {
+  var monthly = parseFloat(document.getElementById('fc-monthly').value) || 500;
+  var years = parseInt(document.getElementById('fc-years').value) || 10;
+
+  var state = getState();
+  var totals = computeTotals(state.entries);
+  var qStart = totals.QQQM.totalCost;
+  var sStart = totals.SCHD.totalCost;
+
+  var qMonthly = monthly * 0.70;
+  var sMonthly = monthly * 0.30;
+  var qRate = 0.12 / 12;
+  var sRate = 0.09 / 12;
+
+  var html = '';
+  var qVal = qStart;
+  var sVal = sStart;
+
+  for (var y = 1; y <= years; y++) {
+    for (var m = 0; m < 12; m++) {
+      qVal = qVal * (1 + qRate) + qMonthly;
+      sVal = sVal * (1 + sRate) + sMonthly;
+    }
+    var combined = qVal + sVal;
+    html += '<div class="forecast-row">' +
+      '<div style="color:var(--muted)">' + (new Date().getFullYear() + y) + '</div>' +
+      '<div class="hi">$' + Math.round(qVal).toLocaleString() + '</div>' +
+      '<div class="up">$' + Math.round(sVal).toLocaleString() + '</div>' +
+      '<div style="color:var(--gold);font-weight:700">$' + Math.round(combined).toLocaleString() + '</div>' +
+      '</div>';
+  }
+
+  document.getElementById('forecast-rows').innerHTML = html;
+  document.getElementById('forecast-output').style.display = 'block';
+}
+
+// ─────────────────────────────────────────────
+// DIVIDENDS
+// ─────────────────────────────────────────────
+function calcDiv() {
+  var shares = parseFloat(document.getElementById('div-shares').value);
+  var price = parseFloat(document.getElementById('div-price').value) || 30.56;
+
+  if (isNaN(shares) || shares <= 0) { alert('Enter shares held.'); return; }
+
+  var annualIncome = shares * price * SCHD_YIELD;
+  var quarterly = annualIncome / 4;
+  var monthly = annualIncome / 12;
+  var in5yr = annualIncome * Math.pow(1 + DIV_GROWTH, 5);
+  var in10yr = annualIncome * Math.pow(1 + DIV_GROWTH, 10);
+
+  function fmt(n) { return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+
+  document.getElementById('div-annual').textContent = fmt(annualIncome);
+  document.getElementById('div-quarterly').textContent = fmt(quarterly);
+  document.getElementById('div-monthly').textContent = fmt(monthly);
+  document.getElementById('div-5yr').textContent = fmt(in5yr);
+  document.getElementById('div-10yr').textContent = fmt(in10yr);
+  document.getElementById('div-output').style.display = 'block';
+}
+
+// ─────────────────────────────────────────────
+// MILESTONES
+// ─────────────────────────────────────────────
+var MILESTONES = [
+  { val: 5000,   emoji: '🌱', label: 'Seed Capital', sub: 'The beginning of everything' },
+  { val: 10000,  emoji: '⚡', label: '$10K Milestone', sub: 'Compounding starts to show' },
+  { val: 25000,  emoji: '🔥', label: 'Quarter Century', sub: 'Serious money, serious habits' },
+  { val: 50000,  emoji: '💎', label: 'Half a Hundred', sub: 'Top 15% of US investors' },
+  { val: 100000, emoji: '🚀', label: 'Six Figures', sub: 'The money works for you now' },
+  { val: 250000, emoji: '🏆', label: 'Quarter Million', sub: 'Half of the ultimate goal' },
+  { val: 500000, emoji: '👑', label: 'GOAL REACHED', sub: 'Financial independence unlocked' },
+];
+
+function setPortfolioValue() {
+  var val = parseFloat(document.getElementById('ms-value').value);
+  if (isNaN(val) || val < 0) { alert('Enter a valid value.'); return; }
+  var state = getState();
+  state.portfolioValue = val;
+  saveState(state);
+  renderMilestones();
+  renderOverview();
+}
+
+function renderMilestones() {
+  var state = getState();
+  var portVal = state.portfolioValue || 0;
+  var html = '';
+
+  MILESTONES.forEach(function(ms) {
+    var done = portVal >= ms.val;
+    html += '<div class="milestone-item' + (done ? ' done' : '') + '">' +
+      '<div class="milestone-icon">' + ms.emoji + '</div>' +
+      '<div class="milestone-info">' +
+        '<div class="milestone-title">' + ms.label + '</div>' +
+        '<div class="milestone-sub">' + ms.sub + '</div>' +
+      '</div>' +
+      '<div class="milestone-val">' +
+        (done ? '✓ Done' : '$' + ms.val.toLocaleString()) +
+      '</div>' +
+      '</div>';
+  });
+
+  document.getElementById('milestones-list').innerHTML = html;
+}
+
+// ─────────────────────────────────────────────
+// REPORT
+// ─────────────────────────────────────────────
+function generateReport() {
+  var state = getState();
+  var totals = computeTotals(state.entries);
+  var totalInvested = totals.QQQM.totalCost + totals.SCHD.totalCost;
+  var portVal = state.portfolioValue || totalInvested;
+  var estDiv = totals.SCHD.shares * 30.56 * SCHD_YIELD;
+
+  var qPct = totalInvested > 0 ? ((totals.QQQM.totalCost / totalInvested) * 100).toFixed(0) : '—';
+  var sPct = totalInvested > 0 ? ((totals.SCHD.totalCost / totalInvested) * 100).toFixed(0) : '—';
+
+  document.getElementById('report-date').textContent = 'Generated: ' + new Date().toDateString();
+  document.getElementById('r-invested').textContent = '$' + Math.round(totalInvested).toLocaleString();
+  document.getElementById('r-entries').textContent = state.entries.length;
+  document.getElementById('r-qqqm').textContent = '$' + Math.round(totals.QQQM.totalCost).toLocaleString() + ' · ' + totals.QQQM.shares.toFixed(4) + ' sh';
+  document.getElementById('r-schd').textContent = '$' + Math.round(totals.SCHD.totalCost).toLocaleString() + ' · ' + totals.SCHD.shares.toFixed(4) + ' sh';
+  document.getElementById('r-div').textContent = '$' + Math.round(estDiv).toLocaleString() + '/yr';
+  document.getElementById('r-alloc').textContent = 'QQQM ' + qPct + '% / SCHD ' + sPct + '%';
+  document.getElementById('r-goal').textContent = ((portVal / GOAL) * 100).toFixed(1) + '% of $500K';
+}
+
+// ─────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────
+(function init() {
+  // Set default date to today
+  var today = new Date().toISOString().split('T')[0];
+  document.getElementById('dca-date').value = today;
+  document.getElementById('report-date').textContent = 'Generated: ' + new Date().toDateString();
+
+  loadTheme();
+  calcAge();
+  renderOverview();
+  renderDCATable();
+  renderMilestones();
+
+  // Fetch live prices immediately then every 60s
+  fetchLivePrices();
+  setInterval(fetchLivePrices, 60000);
+  // Recalc age at midnight
+  setInterval(calcAge, 3600000);
+})();
+</script>
+</body>
+</html>
