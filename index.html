@@ -868,6 +868,7 @@
     <button class="tab" onclick="switchTab('milestones')">Milestones</button>
     <button class="tab" onclick="switchTab('report')">Report</button>
     <button class="tab" onclick="switchTab('ips')">IPS</button>
+    <button class="tab" onclick="switchTab('data')">Data</button>
   </div>
 
   <!-- OVERVIEW -->
@@ -1409,6 +1410,49 @@
 
   </div>
 
+  <!-- DATA PANEL -->
+  <div id="panel-data" class="panel">
+
+    <!-- EXPORT -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-title" style="margin-bottom:16px;">◈ Export Data</div>
+      <p style="font-size:13px;color:var(--muted);font-family:var(--font-mono);line-height:1.7;margin-bottom:16px;">
+        Download all your DCA entries and settings as a JSON file. Use this to back up your data or move it to another device.
+      </p>
+      <button class="btn btn-export" onclick="exportData()" style="width:100%;padding:14px;font-size:15px;">
+        ⬇️ Export All Data
+      </button>
+    </div>
+
+    <!-- IMPORT -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-title" style="margin-bottom:16px;">◈ Import Data</div>
+      <p style="font-size:13px;color:var(--muted);font-family:var(--font-mono);line-height:1.7;margin-bottom:16px;">
+        Restore from a previously exported JSON file. This will <span style="color:var(--danger);">replace</span> your current data.
+      </p>
+      <input type="file" id="importFile" accept=".json"
+        style="display:none;" onchange="importData(event)"/>
+      <button class="btn btn-import" onclick="document.getElementById('importFile').click()"
+        style="width:100%;padding:14px;font-size:15px;">
+        ⬆️ Import from File
+      </button>
+      <div id="importStatus" style="margin-top:10px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-align:center;"></div>
+    </div>
+
+    <!-- CLEAR DATA -->
+    <div class="card">
+      <div class="card-title" style="margin-bottom:16px;color:var(--danger);">◈ Reset Data</div>
+      <p style="font-size:13px;color:var(--muted);font-family:var(--font-mono);line-height:1.7;margin-bottom:16px;">
+        ⚠️ This permanently deletes all your entries and settings. Export first!
+      </p>
+      <button class="btn" onclick="clearData()"
+        style="width:100%;padding:14px;font-size:15px;background:rgba(239,83,80,0.1);color:var(--danger);border:1px solid rgba(239,83,80,0.3);">
+        🗑️ Clear All Data
+      </button>
+    </div>
+
+  </div>
+
 </div><!-- /container -->
 
 <script>
@@ -1440,6 +1484,7 @@ function switchTab(id) {
   document.getElementById('panel-' + id).classList.add('active');
   event.target.classList.add('active');
   if (id === 'report') generateReport();
+  if (id === 'dividends') renderDividendCalendar();
 }
 
 // ─────────────────────────────────────────────
@@ -1459,8 +1504,156 @@ function computeTotals(entries) {
 }
 
 // ─────────────────────────────────────────────
-// THEME TOGGLE
+// MISSION BAR
 // ─────────────────────────────────────────────
+function renderMissionBar(portVal) {
+  var goal = GOAL;
+  var pct = Math.min((portVal / goal) * 100, 100);
+  var fill = document.getElementById('missionFill');
+  var pctEl = document.getElementById('missionPct');
+  var currEl = document.getElementById('missionCurr');
+  var leftEl = document.getElementById('missionLeft');
+  if (!fill) return;
+  fill.style.width = pct.toFixed(1) + '%';
+  if (pctEl) pctEl.textContent = pct.toFixed(1) + '%';
+  if (currEl) currEl.textContent = '$' + Math.round(portVal).toLocaleString();
+  if (leftEl) leftEl.textContent = portVal >= goal ? '🎯 GOAL HIT!' : '$' + Math.round(Math.max(0, goal - portVal)).toLocaleString();
+  // Milestones
+  var milestones = [['ms100',100000],['ms200',200000],['ms300',300000],['ms400',400000],['ms500',500000]];
+  milestones.forEach(function(m) {
+    var el = document.getElementById(m[0]);
+    if (el) el.classList.toggle('reached', portVal >= m[1]);
+  });
+}
+
+// ─────────────────────────────────────────────
+// SCHD DIVIDEND CALENDAR
+// ─────────────────────────────────────────────
+// SCHD pays quarterly — historically March, June, September, December
+var SCHD_PAY_MONTHS = [2, 5, 8, 11]; // 0-indexed months
+var SCHD_DIV_PER_SHARE = 0.2535; // avg quarterly dividend per share
+
+function getNextSchdDates() {
+  var today = new Date();
+  var year = today.getFullYear();
+  var dates = [];
+
+  // Build pay dates for this year and next
+  [year, year + 1].forEach(function(y) {
+    SCHD_PAY_MONTHS.forEach(function(m) {
+      // SCHD typically pays around the 22nd-26th of the month
+      var payDate = new Date(y, m, 24);
+      dates.push(payDate);
+    });
+  });
+
+  dates.sort(function(a, b) { return a - b; });
+  return dates;
+}
+
+function renderDividendCalendar() {
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+  var dates = getNextSchdDates();
+  var nextDate = null;
+  var daysLeft = null;
+
+  // Find next payment date
+  for (var i = 0; i < dates.length; i++) {
+    if (dates[i] >= today) {
+      nextDate = dates[i];
+      daysLeft = Math.ceil((nextDate - today) / (1000 * 60 * 60 * 24));
+      break;
+    }
+  }
+
+  // Countdown
+  var daysEl = document.getElementById('divDaysLeft');
+  var nextEl = document.getElementById('divNextDate');
+  if (daysEl && nextDate) {
+    daysEl.textContent = daysLeft;
+    nextEl.textContent = 'Next payment: ' + nextDate.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'});
+  }
+
+  // Calendar grid — show 4 upcoming quarters
+  var grid = document.getElementById('divCalGrid');
+  if (!grid) return;
+  var upcoming = dates.filter(function(d) { return d >= today; }).slice(0, 4);
+  var past = dates.filter(function(d) { return d < today; }).slice(-2);
+  var display = past.concat(upcoming).slice(0, 4);
+
+  grid.innerHTML = display.map(function(d) {
+    var isPast = d < today;
+    var isNext = nextDate && d.toDateString() === nextDate.toDateString();
+    var cls = isPast ? 'past' : isNext ? 'next' : 'upcoming';
+    var label = isPast ? 'Paid' : isNext ? '⚡ NEXT' : 'Upcoming';
+    return '<div class="div-cal-box ' + cls + '">' +
+      '<div class="div-cal-month">' + d.toLocaleDateString('en-US', {month:'short', year:'numeric'}) + '</div>' +
+      '<div class="div-cal-date">' + d.toLocaleDateString('en-US', {month:'short', day:'numeric'}) + '</div>' +
+      '<div class="div-cal-label">' + label + '</div>' +
+      '</div>';
+  }).join('');
+
+  // Estimated payout from logged SCHD shares
+  var state = getState();
+  var totals = computeTotals(state.entries);
+  var schdShares = totals.SCHD.shares;
+  var estPayout = schdShares * SCHD_DIV_PER_SHARE;
+  var payoutEl = document.getElementById('divEstPayout');
+  var noteEl = document.getElementById('divEstNote');
+  if (payoutEl) payoutEl.textContent = '$' + estPayout.toFixed(2);
+  if (noteEl) noteEl.textContent = schdShares.toFixed(2) + ' shares × $' + SCHD_DIV_PER_SHARE + '/share/quarter (est.)';
+}
+
+// ─────────────────────────────────────────────
+// EXPORT / IMPORT / CLEAR
+// ─────────────────────────────────────────────
+function exportData() {
+  var state = getState();
+  var exportObj = {
+    version: '1.0',
+    exported: new Date().toISOString(),
+    vault: 'DUAL ENGINE VAULT',
+    data: state
+  };
+  var json = JSON.stringify(exportObj, null, 2);
+  var blob = new Blob([json], {type: 'application/json'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'dual-engine-vault-' + new Date().toISOString().split('T')[0] + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function importData(event) {
+  var file = event.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      var parsed = JSON.parse(e.target.result);
+      var data = parsed.data || parsed;
+      if (!data.entries) throw new Error('Invalid file');
+      localStorage.setItem('dualEngineVault', JSON.stringify(data));
+      document.getElementById('importStatus').textContent = '✓ Imported ' + data.entries.length + ' entries successfully!';
+      document.getElementById('importStatus').style.color = 'var(--schd)';
+      setTimeout(function() { location.reload(); }, 1500);
+    } catch(err) {
+      document.getElementById('importStatus').textContent = '✗ Invalid file. Please use a vault export file.';
+      document.getElementById('importStatus').style.color = 'var(--danger)';
+    }
+  };
+  reader.readAsText(file);
+}
+
+function clearData() {
+  if (!confirm('⚠️ This will delete ALL your entries and settings permanently. Are you sure?\n\nExport your data first if you want to keep it!')) return;
+  localStorage.removeItem('dualEngineVault');
+  location.reload();
+}
 var isDark = true;
 function toggleTheme(){
   isDark = !isDark;
@@ -1582,6 +1775,9 @@ function renderOverview() {
   var pct = Math.min((portVal / GOAL) * 100, 100);
   document.getElementById('goalProgress').style.width = pct + '%';
   document.getElementById('progressPct').textContent = pct.toFixed(1) + '% to goal';
+
+  // Update mission bar
+  renderMissionBar(portVal);
 
   // Asset blocks
   var qa = totals.QQQM;
