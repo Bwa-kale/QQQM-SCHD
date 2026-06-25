@@ -23,6 +23,7 @@
     --qqqm-dim: #1a3a4a;
     --schd: #a5d6a7;
     --schd-dim: #1a3a1e;
+    --cash-dim: #3a3318;
     --accent: #7c83fd;
     --gold: #ffd54f;
     --danger: #ef5350;
@@ -40,6 +41,7 @@
     --muted: #6b7280;
     --qqqm-dim: rgba(79,195,247,0.1);
     --schd-dim: rgba(165,214,167,0.1);
+    --cash-dim: rgba(255,213,79,0.1);
   }
   body.light::before { background-image: linear-gradient(rgba(108,58,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(108,58,255,0.04) 1px,transparent 1px); }
   body.light .form-input { background:#fff;color:#1a1a2e; }
@@ -241,7 +243,7 @@
   /* DUAL ASSET STATS */
   .dual-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
     gap: 12px;
     margin-bottom: 16px;
   }
@@ -261,6 +263,11 @@
     border: 1px solid rgba(165,214,167,0.2);
   }
 
+  .asset-block.cash {
+    background: var(--cash-dim);
+    border: 1px solid rgba(255,213,79,0.2);
+  }
+
   .asset-ticker {
     font-family: var(--font-mono);
     font-size: 24px;
@@ -270,6 +277,7 @@
 
   .asset-block.qqqm .asset-ticker { color: var(--qqqm); }
   .asset-block.schd .asset-ticker { color: var(--schd); }
+  .asset-block.cash .asset-ticker { color: var(--gold); }
 
   .asset-name {
     font-size: 13px;
@@ -719,6 +727,10 @@
   }
 
 
+  @media (max-width: 700px) {
+    .dual-grid { grid-template-columns: 1fr 1fr; }
+  }
+
   @media (max-width: 480px) {
     .dual-grid { grid-template-columns: 1fr; }
     .summary-row { grid-template-columns: 1fr 1fr; }
@@ -984,6 +996,39 @@
           <span class="stat-val" id="schd-pnl">—</span>
         </div>
       </div>
+
+      <div class="asset-block cash">
+        <div class="asset-ticker">CASH</div>
+        <div class="asset-name">Fidelity SPAXX (Money Market Fund)<br>Safety Engine · No Market Risk</div>
+        <div class="asset-stat-row" style="margin-bottom:6px;">
+          <span class="stat-label">Current APY</span>
+          <span class="stat-val" id="cash-apy-display" style="color:var(--gold);font-size:18px;font-weight:700;">—</span>
+        </div>
+        <div class="asset-stat-row" style="margin-bottom:2px;">
+          <span class="stat-label" style="font-size:9px;"></span>
+          <span id="cash-updated" style="font-size:10px;font-family:'Space Mono',monospace;color:var(--muted);"></span>
+        </div>
+        <div class="asset-stat-row">
+          <span class="stat-label">Balance</span>
+          <span class="stat-val" id="cash-balance-display" style="color:var(--gold);">$0</span>
+        </div>
+        <div class="asset-stat-row">
+          <span class="stat-label">Daily Interest</span>
+          <span class="stat-val" id="cash-daily">—</span>
+        </div>
+        <div class="asset-stat-row">
+          <span class="stat-label">Monthly Interest</span>
+          <span class="stat-val" id="cash-monthly">—</span>
+        </div>
+        <div class="asset-stat-row">
+          <span class="stat-label">Annual Interest</span>
+          <span class="stat-val" id="cash-annual">—</span>
+        </div>
+        <div class="asset-stat-row">
+          <span class="stat-label">Tax Owed (Annual)</span>
+          <span class="stat-val" id="cash-tax-annual" style="color:var(--danger);">—</span>
+        </div>
+      </div>
     </div>
 
     <!-- LIVE PRICE STRIP -->
@@ -993,6 +1038,45 @@
       <span style="color:#333;">·</span>
       <span id="strip-schd" style="font-size:12px;font-family:'Space Mono',monospace;color:var(--schd);">SCHD —</span>
       <span style="margin-left:auto;font-size:9px;color:#444;font-family:'Space Mono',monospace;" id="price-updated">Fetching...</span>
+    </div>
+
+    <!-- Manage Cash (SPAXX) -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-title" style="margin-bottom:14px">
+        💰 Manage Cash — Fidelity SPAXX
+      </div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:14px;">
+        SPAXX is Fidelity's default money market fund — where uninvested cash sits and earns interest automatically.
+        Its yield moves with the Fed funds rate, so there's no fixed live feed here; check Fidelity's site for the
+        current 7-day yield and update it below when it changes.
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Cash Balance ($)</label>
+          <input type="number" class="form-input" id="cash-balance" placeholder="0.00" step="0.01">
+        </div>
+        <div class="form-group">
+          <label class="form-label">SPAXX Current Yield (%)</label>
+          <input type="number" class="form-input" id="cash-apy" placeholder="3.29" step="0.01">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Tax Rate on Interest (%)</label>
+          <input type="number" class="form-input" id="cash-tax-rate" placeholder="24" step="0.1" value="24">
+        </div>
+        <div class="form-group" style="display:flex;align-items:flex-end;">
+          <div style="font-size:11px;color:var(--text-dim);line-height:1.5;padding-bottom:4px;">
+            SPAXX interest is <strong>ordinary income</strong>, not qualified dividends —
+            taxed at your regular federal bracket + NY state/NYC in full.
+            <span style="color:var(--gold);">Note:</span> some Fidelity money market funds qualify for partial
+            state tax exemption if they hold 50%+ in US government obligations each quarter — SPAXX has
+            <strong>not</strong> met that NY threshold in recent years, so don't assume any of it is exempt
+            without checking your actual 1099-DIV supplement each January.
+          </div>
+        </div>
+      </div>
+      <button class="btn" onclick="updateCash()">Update Cash Card</button>
     </div>
 
     <!-- Allocation Ring -->
@@ -1170,6 +1254,19 @@
         </div>
       </div>
 
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Tax Rate on Dividends (%)</label>
+          <input type="number" class="form-input" id="div-tax-rate" placeholder="15" step="0.1" value="15">
+        </div>
+        <div class="form-group" style="display:flex;align-items:flex-end;">
+          <div style="font-size:11px;color:var(--text-dim);line-height:1.5;padding-bottom:4px;">
+            Default 15% = federal long-term qualified dividend rate.<br>
+            Add your NY state + NYC city rate on top if it applies to you.
+          </div>
+        </div>
+      </div>
+
       <button class="btn" onclick="calcDiv()">Calculate</button>
     </div>
 
@@ -1199,6 +1296,37 @@
       <div class="div-row">
         <span class="div-label">In 10 Yrs (6% div growth)</span>
         <span class="div-val" id="div-10yr">—</span>
+      </div>
+
+      <div style="height:1px;background:var(--border);margin:14px 0;"></div>
+
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-dim);margin-bottom:10px;">
+        🏛️ Tax on This Income (still owed, even on DRIP)
+      </div>
+
+      <div class="div-row">
+        <span class="div-label">Tax Rate Applied</span>
+        <span class="div-val" id="div-tax-rate-display">—</span>
+      </div>
+      <div class="div-row">
+        <span class="div-label">Tax Owed — Annual</span>
+        <span class="div-val" style="color:var(--danger,#ef5350);" id="div-tax-annual">—</span>
+      </div>
+      <div class="div-row">
+        <span class="div-label">Tax Owed — Quarterly</span>
+        <span class="div-val" style="color:var(--danger,#ef5350);" id="div-tax-quarterly">—</span>
+      </div>
+      <div class="div-row" style="border-top:1px solid var(--border);padding-top:10px;margin-top:4px;">
+        <span class="div-label" style="font-weight:700;">Net After-Tax — Annual</span>
+        <span class="div-val" style="color:var(--schd);font-weight:700;" id="div-net-annual">—</span>
+      </div>
+      <div class="div-row">
+        <span class="div-label" style="font-weight:700;">Net After-Tax — In 10 Yrs</span>
+        <span class="div-val" style="color:var(--schd);font-weight:700;" id="div-net-10yr">—</span>
+      </div>
+
+      <div style="margin-top:12px;padding:11px 14px;background:rgba(239,83,80,0.07);border:1px solid rgba(239,83,80,0.18);border-radius:10px;font-size:11px;color:var(--text-dim);line-height:1.7;">
+        ⚠️ DRIP reinvests the dividend automatically, but the IRS still treats it as income paid to you the moment it lands — you owe tax on it that same year even though you never touched the cash. Most brokers send a <strong>1099-DIV</strong> every January; set aside the tax-owed amount above so you're not caught short at filing time.
       </div>
     </div>
 
@@ -1465,8 +1593,15 @@ var DIV_GROWTH = 0.06;
 
 function getState() {
   var s = localStorage.getItem('dual_engine_vault');
-  if (s) return JSON.parse(s);
-  return { entries: [], portfolioValue: 0 };
+  var state = s ? JSON.parse(s) : { entries: [], portfolioValue: 0 };
+  // backward-compatible defaults for the cash card — older saved states
+  // won't have these fields yet, so fill them in without overwriting
+  // anything that already exists.
+  if (typeof state.cashBalance !== 'number') state.cashBalance = 0;
+  if (typeof state.cashAPY !== 'number') state.cashAPY = 0;
+  if (typeof state.cashTaxRate !== 'number') state.cashTaxRate = 24;
+  if (!state.cashUpdatedAt) state.cashUpdatedAt = null;
+  return state;
 }
 
 function saveState(state) {
@@ -1765,10 +1900,11 @@ function renderOverview() {
 
   var qCurrVal = totals.QQQM.shares * qPrice;
   var sCurrVal = totals.SCHD.shares * sPrice;
-  var totalCurrVal = qCurrVal + sCurrVal;
+  var cashVal = state.cashBalance || 0;
+  var totalCurrVal = qCurrVal + sCurrVal + cashVal;
 
   // Use live portfolio value if we have prices, else fall back to manual
-  var portVal = totalCurrVal > 0 ? totalCurrVal : (state.portfolioValue || totalInvested);
+  var portVal = (qCurrVal + sCurrVal) > 0 ? totalCurrVal : (state.portfolioValue || totalInvested) + cashVal;
 
   document.getElementById('totalValue').textContent = '$' + portVal.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
 
@@ -1808,7 +1944,11 @@ function renderOverview() {
     sPnlEl.style.color = sPnl >= 0 ? '#a5d6a7' : '#ef9a9a';
   }
 
-  // Allocation ring
+  // Allocation ring — intentionally QQQM-vs-SCHD only (the ring SVG has
+  // exactly two arc segments). Cash isn't folded in here since that
+  // would require adding a third arc/legend to the SVG, which wasn't
+  // asked for — cash gets its own card instead. The $500K mission bar
+  // above DOES include cash, since that's a true net-worth figure.
   var qPct = totalInvested > 0 ? (qa.totalCost / totalInvested) * 100 : 70;
   var sPct = totalInvested > 0 ? (sa.totalCost / totalInvested) * 100 : 30;
   var circ = 188.5;
@@ -1832,6 +1972,79 @@ function renderOverview() {
   document.getElementById('sum-entries').textContent = state.entries.length;
   document.getElementById('sum-invested').textContent = '$' + Math.round(totalInvested).toLocaleString();
   document.getElementById('sum-divYear').textContent = '$' + Math.round(estDiv).toLocaleString();
+
+  renderCashCard();
+}
+
+// ─────────────────────────────────────────────
+// CASH (HYS / MONEY MARKET)
+// ─────────────────────────────────────────────
+function updateCash() {
+  var balance = parseFloat(document.getElementById('cash-balance').value);
+  var apy = parseFloat(document.getElementById('cash-apy').value);
+  var taxRate = parseFloat(document.getElementById('cash-tax-rate').value);
+
+  if (isNaN(balance) || balance < 0) { alert('Enter a valid cash balance.'); return; }
+  if (isNaN(apy) || apy < 0) { alert('Enter a valid APY.'); return; }
+  if (isNaN(taxRate) || taxRate < 0) taxRate = 24;
+
+  var state = getState();
+  state.cashBalance = balance;
+  state.cashAPY = apy;
+  state.cashTaxRate = taxRate;
+  state.cashUpdatedAt = new Date().toISOString();
+  saveState(state);
+
+  renderOverview();
+}
+
+function renderCashCard() {
+  var state = getState();
+  var balance = state.cashBalance || 0;
+  var apyPct = state.cashAPY || 0;
+  var apy = apyPct / 100;
+  var taxRatePct = (typeof state.cashTaxRate === 'number') ? state.cashTaxRate : 24;
+  var taxRate = taxRatePct / 100;
+
+  // Pre-fill the input fields so editing feels like "current state",
+  // not a blank form every time the page loads.
+  var balInput = document.getElementById('cash-balance');
+  var apyInput = document.getElementById('cash-apy');
+  var taxInput = document.getElementById('cash-tax-rate');
+  if (balInput && !balInput.matches(':focus')) balInput.value = balance || '';
+  if (apyInput && !apyInput.matches(':focus')) apyInput.value = apyPct || '';
+  if (taxInput && !taxInput.matches(':focus')) taxInput.value = taxRatePct;
+
+  var annualInterest = balance * apy;
+  var monthlyInterest = annualInterest / 12;
+  var dailyInterest = annualInterest / 365;
+  var taxOwedAnnual = annualInterest * taxRate;
+
+  function fmt(n) { return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+
+  var apyDisplay = document.getElementById('cash-apy-display');
+  var balDisplay = document.getElementById('cash-balance-display');
+  var dailyEl = document.getElementById('cash-daily');
+  var monthlyEl = document.getElementById('cash-monthly');
+  var annualEl = document.getElementById('cash-annual');
+  var taxEl = document.getElementById('cash-tax-annual');
+  var updatedEl = document.getElementById('cash-updated');
+
+  if (apyDisplay) apyDisplay.textContent = balance > 0 || apyPct > 0 ? apyPct.toFixed(2) + '%' : '—';
+  if (balDisplay) balDisplay.textContent = fmt(balance);
+  if (dailyEl) dailyEl.textContent = balance > 0 ? fmt(dailyInterest) : '—';
+  if (monthlyEl) monthlyEl.textContent = balance > 0 ? fmt(monthlyInterest) : '—';
+  if (annualEl) annualEl.textContent = balance > 0 ? fmt(annualInterest) : '—';
+  if (taxEl) taxEl.textContent = balance > 0 ? '−' + fmt(taxOwedAnnual) : '—';
+
+  if (updatedEl) {
+    if (state.cashUpdatedAt) {
+      var d = new Date(state.cashUpdatedAt);
+      updatedEl.textContent = 'Updated ' + d.toLocaleDateString('en-US', {month:'short', day:'numeric'});
+    } else {
+      updatedEl.textContent = 'Not set yet';
+    }
+  }
 }
 
 // ─────────────────────────────────────────────
@@ -1944,6 +2157,9 @@ function runForecast() {
 function calcDiv() {
   var shares = parseFloat(document.getElementById('div-shares').value);
   var price = parseFloat(document.getElementById('div-price').value) || 30.56;
+  var taxRatePct = parseFloat(document.getElementById('div-tax-rate').value);
+  if (isNaN(taxRatePct) || taxRatePct < 0) taxRatePct = 15; // default: federal qualified-dividend LT rate
+  var taxRate = taxRatePct / 100;
 
   if (isNaN(shares) || shares <= 0) { alert('Enter shares held.'); return; }
 
@@ -1953,6 +2169,14 @@ function calcDiv() {
   var in5yr = annualIncome * Math.pow(1 + DIV_GROWTH, 5);
   var in10yr = annualIncome * Math.pow(1 + DIV_GROWTH, 10);
 
+  // Tax owed — applies to DRIP'd dividends exactly the same as cash
+  // dividends, since the IRS taxes the distribution the moment it's
+  // paid, regardless of whether it was reinvested automatically.
+  var taxAnnual = annualIncome * taxRate;
+  var taxQuarterly = quarterly * taxRate;
+  var netAnnual = annualIncome - taxAnnual;
+  var net10yr = in10yr * (1 - taxRate);
+
   function fmt(n) { return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
 
   document.getElementById('div-annual').textContent = fmt(annualIncome);
@@ -1960,6 +2184,13 @@ function calcDiv() {
   document.getElementById('div-monthly').textContent = fmt(monthly);
   document.getElementById('div-5yr').textContent = fmt(in5yr);
   document.getElementById('div-10yr').textContent = fmt(in10yr);
+
+  document.getElementById('div-tax-rate-display').textContent = taxRatePct.toFixed(1) + '%';
+  document.getElementById('div-tax-annual').textContent = '−' + fmt(taxAnnual);
+  document.getElementById('div-tax-quarterly').textContent = '−' + fmt(taxQuarterly);
+  document.getElementById('div-net-annual').textContent = fmt(netAnnual);
+  document.getElementById('div-net-10yr').textContent = fmt(net10yr);
+
   document.getElementById('div-output').style.display = 'block';
 }
 
@@ -2042,7 +2273,7 @@ function generateReport() {
 
   loadTheme();
   calcAge();
-  renderOverview();
+  renderOverview(); // this also calls renderCashCard() internally
   renderDCATable();
   renderMilestones();
 
